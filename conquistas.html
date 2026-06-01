@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conquistas ECOSJC</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #eef2f3;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    position: relative;
+}
+
+.back {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    cursor: pointer;
+}
+
+/* CONTAINER */
+.container {
+    padding: 15px;
+}
+
+/* BANNER */
+.banner {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+/* DETALHES */
+.details {
+    display: none;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+.details p {
+    margin: 8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <span class="back" onclick="voltar()">⬅</span>
+    🏅 Conquistas
+</header>
+
+<div class="container">
+
+    <!-- BANNER -->
+    <div class="banner" onclick="toggleDetalhes()">
+        🎯 Sistema de Níveis ECOSJC
+        <p style="font-size:12px;">Toque para ver níveis</p>
+    </div>
+
+    <!-- DETALHES -->
+    <div class="details" id="detalhes">
+
+        <p>🌱 <b>Nível 1 – Iniciante Sustentável</b><br>
+        Menção honrosa<br>
+        📊 0 - 49 pontos</p>
+
+        <p>🥉 <b>Nível 2 – Agente Verde</b><br>
+        Medalha de bronze<br>
+        📊 50 - 99 pontos</p>
+
+        <p>🥈 <b>Nível 3 – Defensor Ambiental</b><br>
+        Medalha de prata<br>
+        📊 100 - 149 pontos</p>
+
+        <p>🥇 <b>Nível 4 – Embaixador EcoSJC</b><br>
+        Medalha de ouro<br>
+        📊 150+ pontos</p>
+
+    </div>
+
+    <!-- LEGENDA -->
+    <div class="details" style="display:block;">
+        <h3>🌍 Importância das Conquistas</h3>
+        <p>As conquistas incentivam hábitos sustentáveis no dia a dia, promovendo consciência ambiental e engajamento.</p>
+        <p>Elas transformam pequenas ações em progresso visível, motivando os usuários a contribuírem com o meio ambiente.</p>
+    </div>
+
+</div>
+
+<script>
+function voltar(){
+    window.location.href = "index.html";
+}
+
+function toggleDetalhes(){
+    let el = document.getElementById("detalhes");
+    el.style.display = el.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

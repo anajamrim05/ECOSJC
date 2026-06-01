@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Educação Ambiental</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #eef2f3;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    position: relative;
+}
+
+.back {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    cursor: pointer;
+}
+
+/* CONTAINER */
+.container {
+    padding: 15px;
+}
+
+/* CURSOS */
+.course {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.banner {
+    height: 120px;
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+}
+
+.content {
+    padding: 10px;
+}
+
+.content h3 {
+    margin: 0;
+}
+
+.content p {
+    font-size: 14px;
+    color: gray;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #2ecc71;
+    color: white;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+/* CONCLUÍDO */
+.done {
+    border: 2px solid #2ecc71;
+    background: #eafaf1;
+}
+
+/* SEÇÃO */
+.section-title {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <span class="back" onclick="voltar()">⬅</span>
+    📚 Educação Ambiental
+</header>
+
+<div class="container">
+
+    <div class="section-title">📖 Cursos disponíveis</div>
+
+    <div class="course" id="c1">
+        <div class="banner"></div>
+        <div class="content">
+            <h3>🌿 Reciclagem Básica</h3>
+            <p>Aprenda como separar corretamente resíduos recicláveis.</p>
+            <button onclick="concluir('c1',10)">Concluir (+10 pts)</button>
+        </div>
+    </div>
+
+    <div class="course" id="c2">
+        <div class="banner"></div>
+        <div class="content">
+            <h3>♻️ Separação Avançada</h3>
+            <p>Domine técnicas de separação de lixo e descarte correto.</p>
+            <button onclick="concluir('c2',15)">Concluir (+15 pts)</button>
+        </div>
+    </div>
+
+    <div class="course" id="c3">
+        <div class="banner"></div>
+        <div class="content">
+            <h3>🌍 Sustentabilidade no Dia a Dia</h3>
+            <p>Dicas práticas para reduzir impacto ambiental.</p>
+            <button onclick="concluir('c3',10)">Concluir (+10 pts)</button>
+        </div>
+    </div>
+
+    <div class="section-title">✅ Cursos concluídos</div>
+    <div id="concluidos"></div>
+
+</div>
+
+<script>
+function voltar(){
+    window.location.href = "index.html";
+}
+
+function concluir(id, pontos){
+    let curso = document.getElementById(id);
+    curso.classList.add("done");
+
+    let clone = curso.cloneNode(true);
+    clone.querySelector("button").remove();
+
+    document.getElementById("concluidos").appendChild(clone);
+
+    alert("🎉 Curso concluído! +" + pontos + " pontos");
+}
+</script>
+
+</body>
+</html>
