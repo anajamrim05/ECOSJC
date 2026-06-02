@@ -1,150 +1,80 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Educação Ambiental</title>
-
-<style>
-body {
-    margin: 0;
-    font-family: 'Segoe UI', sans-serif;
-    background: #eef2f3;
-}
-
-/* HEADER */
-header {
-    background: linear-gradient(135deg, #2ecc71, #27ae60);
-    color: white;
-    padding: 15px;
-    text-align: center;
-    position: relative;
-}
-
-.back {
-    position: absolute;
-    left: 15px;
-    top: 15px;
-    cursor: pointer;
-}
-
-/* CONTAINER */
-.container {
-    padding: 15px;
-}
-
-/* CURSOS */
-.course {
-    background: white;
-    border-radius: 12px;
-    margin-bottom: 15px;
-    overflow: hidden;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-
-.banner {
-    height: 120px;
-    background: linear-gradient(135deg, #2ecc71, #27ae60);
-}
-
-.content {
-    padding: 10px;
-}
-
-.content h3 {
-    margin: 0;
-}
-
-.content p {
-    font-size: 14px;
-    color: gray;
-}
-
-button {
-    width: 100%;
-    padding: 10px;
-    border: none;
-    background: #2ecc71;
-    color: white;
-    border-radius: 8px;
-    margin-top: 8px;
-}
-
-/* CONCLUÍDO */
-.done {
-    border: 2px solid #2ecc71;
-    background: #eafaf1;
-}
-
-/* SEÇÃO */
-.section-title {
-    margin-top: 20px;
-    margin-bottom: 10px;
-    font-weight: bold;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Educação | ECO SJC</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
+<body data-page="education">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Voltar ao início">
+        <span class="brand-mark">E</span>
+        <span>
+          <strong>ECO SJC</strong>
+          <small>Educação ambiental</small>
+        </span>
+      </a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Alternar tema">◐</button>
+    </header>
 
-<body>
+    <main>
+      <section class="page-hero education-hero">
+        <span class="eyebrow">Aprendizado rápido</span>
+        <h1>Cursos curtos para transformar descarte correto em hábito.</h1>
+        <p>Conteúdos práticos, pontos por conclusão e progresso visível para manter o usuário engajado.</p>
+      </section>
 
-<header>
-    <span class="back" onclick="voltar()">⬅</span>
-    📚 Educação Ambiental
-</header>
-
-<div class="container">
-
-    <div class="section-title">📖 Cursos disponíveis</div>
-
-    <div class="course" id="c1">
-        <div class="banner"></div>
-        <div class="content">
-            <h3>🌿 Reciclagem Básica</h3>
-            <p>Aprenda como separar corretamente resíduos recicláveis.</p>
-            <button onclick="concluir('c1',10)">Concluir (+10 pts)</button>
+      <section class="course-toolbar">
+        <div>
+          <span class="eyebrow">Seu progresso</span>
+          <h2><span data-courses>0</span> cursos concluídos</h2>
         </div>
-    </div>
+        <strong data-points>80 pts</strong>
+      </section>
 
-    <div class="course" id="c2">
-        <div class="banner"></div>
-        <div class="content">
-            <h3>♻️ Separação Avançada</h3>
-            <p>Domine técnicas de separação de lixo e descarte correto.</p>
-            <button onclick="concluir('c2',15)">Concluir (+15 pts)</button>
-        </div>
-    </div>
+      <section class="courses-grid">
+        <article class="course-card" data-course-card="basico">
+          <div class="course-visual visual-recycle"></div>
+          <div class="course-content">
+            <span class="course-meta">10 min • +10 pts</span>
+            <h2>Reciclagem básica</h2>
+            <p>Aprenda a separar papel, plástico, vidro e metal sem contaminar materiais recicláveis.</p>
+            <button class="primary-button full" type="button" data-complete-course="basico" data-points-value="10">Concluir curso</button>
+          </div>
+        </article>
 
-    <div class="course" id="c3">
-        <div class="banner"></div>
-        <div class="content">
-            <h3>🌍 Sustentabilidade no Dia a Dia</h3>
-            <p>Dicas práticas para reduzir impacto ambiental.</p>
-            <button onclick="concluir('c3',10)">Concluir (+10 pts)</button>
-        </div>
-    </div>
+        <article class="course-card" data-course-card="avancado">
+          <div class="course-visual visual-sort"></div>
+          <div class="course-content">
+            <span class="course-meta">15 min • +15 pts</span>
+            <h2>Separação avançada</h2>
+            <p>Entenda resíduos especiais, descarte de eletrônicos e cuidados com materiais perigosos.</p>
+            <button class="primary-button full" type="button" data-complete-course="avancado" data-points-value="15">Concluir curso</button>
+          </div>
+        </article>
 
-    <div class="section-title">✅ Cursos concluídos</div>
-    <div id="concluidos"></div>
+        <article class="course-card" data-course-card="rotina">
+          <div class="course-visual visual-home"></div>
+          <div class="course-content">
+            <span class="course-meta">8 min • +10 pts</span>
+            <h2>Sustentabilidade no dia a dia</h2>
+            <p>Dicas simples para reduzir resíduos em casa, na escola e no trabalho.</p>
+            <button class="primary-button full" type="button" data-complete-course="rotina" data-points-value="10">Concluir curso</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
 
-</div>
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="index.html">Início</a>
+    <a href="mapa.html">Mapa</a>
+    <a class="active" href="educacao.html">Educação</a>
+    <a href="conquistas.html">Conquistas</a>
+  </nav>
 
-<script>
-function voltar(){
-    window.location.href = "index.html";
-}
-
-function concluir(id, pontos){
-    let curso = document.getElementById(id);
-    curso.classList.add("done");
-
-    let clone = curso.cloneNode(true);
-    clone.querySelector("button").remove();
-
-    document.getElementById("concluidos").appendChild(clone);
-
-    alert("🎉 Curso concluído! +" + pontos + " pontos");
-}
-</script>
-
+  <script src="app.js"></script>
 </body>
 </html>

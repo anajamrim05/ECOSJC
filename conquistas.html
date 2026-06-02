@@ -1,118 +1,99 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conquistas ECOSJC</title>
-
-<style>
-body {
-    margin: 0;
-    font-family: 'Segoe UI', sans-serif;
-    background: #eef2f3;
-}
-
-/* HEADER */
-header {
-    background: linear-gradient(135deg, #2ecc71, #27ae60);
-    color: white;
-    padding: 15px;
-    text-align: center;
-    position: relative;
-}
-
-.back {
-    position: absolute;
-    left: 15px;
-    top: 15px;
-    cursor: pointer;
-}
-
-/* CONTAINER */
-.container {
-    padding: 15px;
-}
-
-/* BANNER */
-.banner {
-    background: linear-gradient(135deg, #2ecc71, #27ae60);
-    color: white;
-    padding: 20px;
-    border-radius: 12px;
-    margin-bottom: 15px;
-    cursor: pointer;
-}
-
-/* DETALHES */
-.details {
-    display: none;
-    background: white;
-    padding: 15px;
-    border-radius: 12px;
-    margin-top: 10px;
-}
-
-.details p {
-    margin: 8px 0;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conquistas | ECO SJC</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
+<body data-page="achievements">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Voltar ao início">
+        <span class="brand-mark">E</span>
+        <span>
+          <strong>ECO SJC</strong>
+          <small>Conquistas</small>
+        </span>
+      </a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Alternar tema">◐</button>
+    </header>
 
-<body>
+    <main>
+      <section class="achievement-hero">
+        <span class="eyebrow">Sua jornada</span>
+        <h1 data-level>Agente Verde</h1>
+        <p><strong data-points>80</strong> pontos acumulados no ECO SJC</p>
+        <div class="progress-track"><span data-progress-bar></span></div>
+        <small data-next-level>Faltam 20 pontos para Defensor Ambiental.</small>
+      </section>
 
-<header>
-    <span class="back" onclick="voltar()">⬅</span>
-    🏅 Conquistas
-</header>
+      <section class="content-band">
+        <div class="section-title">
+          <span class="eyebrow">Níveis</span>
+          <h2>Sistema de evolução</h2>
+        </div>
+        <div class="levels-list">
+          <article data-level-card="iniciante">
+            <span>01</span>
+            <div>
+              <strong>Iniciante Sustentável</strong>
+              <p>0 a 49 pontos</p>
+            </div>
+          </article>
+          <article data-level-card="agente">
+            <span>02</span>
+            <div>
+              <strong>Agente Verde</strong>
+              <p>50 a 99 pontos</p>
+            </div>
+          </article>
+          <article data-level-card="defensor">
+            <span>03</span>
+            <div>
+              <strong>Defensor Ambiental</strong>
+              <p>100 a 149 pontos</p>
+            </div>
+          </article>
+          <article data-level-card="embaixador">
+            <span>04</span>
+            <div>
+              <strong>Embaixador ECO SJC</strong>
+              <p>150 pontos ou mais</p>
+            </div>
+          </article>
+        </div>
+      </section>
 
-<div class="container">
+      <section class="content-band">
+        <div class="section-title">
+          <span class="eyebrow">Medalhas</span>
+          <h2>Conquistas desbloqueáveis</h2>
+        </div>
+        <div class="badges-grid" data-badges-grid></div>
+      </section>
 
-    <!-- BANNER -->
-    <div class="banner" onclick="toggleDetalhes()">
-        🎯 Sistema de Níveis ECOSJC
-        <p style="font-size:12px;">Toque para ver níveis</p>
-    </div>
+      <section class="ranking-panel">
+        <div class="section-title">
+          <span class="eyebrow">Comunidade</span>
+          <h2>Ranking semanal</h2>
+        </div>
+        <ol class="ranking-list">
+          <li><img src="https://i.pravatar.cc/80?img=12" alt="">João Pedro <strong>120 pts</strong></li>
+          <li><img src="https://i.pravatar.cc/80?img=32" alt="">Maria Clara <strong>95 pts</strong></li>
+          <li class="you"><img src="https://i.pravatar.cc/80?img=47" alt="">Você <strong data-points>80 pts</strong></li>
+        </ol>
+      </section>
+    </main>
+  </div>
 
-    <!-- DETALHES -->
-    <div class="details" id="detalhes">
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="index.html">Início</a>
+    <a href="mapa.html">Mapa</a>
+    <a href="educacao.html">Educação</a>
+    <a class="active" href="conquistas.html">Conquistas</a>
+  </nav>
 
-        <p>🌱 <b>Nível 1 – Iniciante Sustentável</b><br>
-        Menção honrosa<br>
-        📊 0 - 49 pontos</p>
-
-        <p>🥉 <b>Nível 2 – Agente Verde</b><br>
-        Medalha de bronze<br>
-        📊 50 - 99 pontos</p>
-
-        <p>🥈 <b>Nível 3 – Defensor Ambiental</b><br>
-        Medalha de prata<br>
-        📊 100 - 149 pontos</p>
-
-        <p>🥇 <b>Nível 4 – Embaixador EcoSJC</b><br>
-        Medalha de ouro<br>
-        📊 150+ pontos</p>
-
-    </div>
-
-    <!-- LEGENDA -->
-    <div class="details" style="display:block;">
-        <h3>🌍 Importância das Conquistas</h3>
-        <p>As conquistas incentivam hábitos sustentáveis no dia a dia, promovendo consciência ambiental e engajamento.</p>
-        <p>Elas transformam pequenas ações em progresso visível, motivando os usuários a contribuírem com o meio ambiente.</p>
-    </div>
-
-</div>
-
-<script>
-function voltar(){
-    window.location.href = "index.html";
-}
-
-function toggleDetalhes(){
-    let el = document.getElementById("detalhes");
-    el.style.display = el.style.display === "block" ? "none" : "block";
-}
-</script>
-
+  <script src="app.js"></script>
 </body>
 </html>

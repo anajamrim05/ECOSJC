@@ -1,130 +1,92 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mapa ECOSJC</title>
-
-<style>
-body {
-    margin: 0;
-    font-family: 'Segoe UI', sans-serif;
-    background: #eef2f3;
-}
-
-/* HEADER */
-header {
-    background: linear-gradient(135deg, #2ecc71, #27ae60);
-    color: white;
-    padding: 15px;
-    text-align: center;
-    position: relative;
-}
-
-.back {
-    position: absolute;
-    left: 15px;
-    top: 15px;
-    cursor: pointer;
-}
-
-/* MAPA GRANDE */
-.map-big {
-    height: 350px;
-    background: #dfe6e9;
-    position: relative;
-}
-
-.road {
-    position: absolute;
-    background: #b2bec3;
-}
-
-.road.h {
-    width: 100%;
-    height: 25px;
-    top: 50%;
-}
-
-.road.v {
-    height: 100%;
-    width: 25px;
-    left: 50%;
-}
-
-.pin {
-    width: 20px;
-    height: 20px;
-    background: red;
-    border-radius: 50%;
-    position: absolute;
-}
-
-/* CONTEÚDO */
-.container {
-    padding: 15px;
-}
-
-.card {
-    background: white;
-    padding: 15px;
-    border-radius: 12px;
-    margin-bottom: 15px;
-}
-
-.card h3 {
-    margin-top: 0;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa | ECO SJC</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
+<body data-page="map">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Voltar ao início">
+        <span class="brand-mark">E</span>
+        <span>
+          <strong>ECO SJC</strong>
+          <small>Pontos de descarte</small>
+        </span>
+      </a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Alternar tema">◐</button>
+    </header>
 
-<body>
+    <main>
+      <section class="page-hero compact">
+        <span class="eyebrow">Mapa de coleta</span>
+        <h1>Encontre o melhor destino para cada resíduo.</h1>
+        <p>Uma visualização simulada para apresentar como o app guiaria moradores até ecopontos e locais de coleta seletiva em São José dos Campos.</p>
+      </section>
 
-<header>
-    <span class="back" onclick="voltar()">⬅</span>
-    🗺️ Pontos de Descarte
-</header>
+      <section class="map-layout">
+        <div class="map-board" aria-label="Mapa simulado de pontos de descarte">
+          <span class="map-block block-a"></span>
+          <span class="map-block block-b"></span>
+          <span class="map-block block-c"></span>
+          <span class="map-road road-main"></span>
+          <span class="map-road road-side"></span>
+          <span class="map-road road-diagonal"></span>
 
-<!-- MAPA -->
-<div class="map-big">
-    <div class="road h"></div>
-    <div class="road v"></div>
+          <button class="place-marker marker-recycle active" type="button" data-place="Recicláveis" style="top: 32%; left: 27%;">♻</button>
+          <button class="place-marker marker-electronic" type="button" data-place="Eletrônicos" style="top: 62%; left: 72%;">⌁</button>
+          <button class="place-marker marker-organic" type="button" data-place="Orgânicos" style="top: 22%; left: 55%;">●</button>
+          <button class="place-marker marker-oil" type="button" data-place="Óleo usado" style="top: 72%; left: 40%;">◒</button>
+        </div>
 
-    <div class="pin" style="top:40%; left:30%;" title="Recicláveis"></div>
-    <div class="pin" style="top:60%; left:70%;" title="Eletrônicos"></div>
-    <div class="pin" style="top:20%; left:50%;" title="Orgânicos"></div>
-</div>
+        <aside class="location-panel">
+          <span class="eyebrow">Ponto selecionado</span>
+          <h2 id="placeTitle">Recicláveis</h2>
+          <p id="placeDescription">Ecopontos e cooperativas recebem papel, plástico, vidro e metal limpos e separados.</p>
+          <div class="route-card">
+            <span>Distância estimada</span>
+            <strong id="placeDistance">1,2 km</strong>
+          </div>
+          <button class="primary-button full" type="button" data-checkin="Recicláveis">Registrar descarte</button>
+        </aside>
+      </section>
 
-<div class="container">
+      <section class="content-band">
+        <div class="section-title">
+          <span class="eyebrow">Categorias</span>
+          <h2>Locais de descarte</h2>
+        </div>
+        <div class="waste-grid">
+          <article>
+            <strong>Recicláveis</strong>
+            <p>Papel, plástico, vidro e metal limpos. Evite misturar com restos de alimento.</p>
+          </article>
+          <article>
+            <strong>Eletrônicos</strong>
+            <p>Celulares, pilhas, cabos e pequenos aparelhos precisam de pontos específicos.</p>
+          </article>
+          <article>
+            <strong>Orgânicos</strong>
+            <p>Restos de alimentos podem ir para compostagem ou coleta adequada.</p>
+          </article>
+          <article>
+            <strong>Óleo usado</strong>
+            <p>Armazene em garrafa fechada e entregue em locais que recebam óleo de cozinha.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
 
-    <!-- IMPORTÂNCIA -->
-    <div class="card">
-        <h3>🌍 Por que descartar corretamente?</h3>
-        <p>O descarte incorreto de resíduos aumenta a poluição, dificulta a reciclagem e causa impactos ambientais graves.</p>
-        <p>Separar corretamente ajuda a preservar o meio ambiente e melhora a gestão de resíduos.</p>
-    </div>
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="index.html">Início</a>
+    <a class="active" href="mapa.html">Mapa</a>
+    <a href="educacao.html">Educação</a>
+    <a href="conquistas.html">Conquistas</a>
+  </nav>
 
-    <!-- TIPOS -->
-    <div class="card">
-        <h3>♻️ Locais de descarte</h3>
-        <p>🔵 Recicláveis → Ecopontos e cooperativas</p>
-        <p>🔴 Eletrônicos → Pontos específicos de coleta</p>
-        <p>🟢 Orgânicos → Compostagem ou coleta seletiva</p>
-    </div>
-
-    <!-- DICA -->
-    <div class="card">
-        <h3>💡 Dica</h3>
-        <p>Sempre verifique o tipo de resíduo antes de descartar e utilize locais apropriados para evitar contaminação.</p>
-    </div>
-
-</div>
-
-<script>
-function voltar(){
-    window.location.href = "index.html";
-}
-</script>
-
+  <script src="app.js"></script>
 </body>
 </html>
